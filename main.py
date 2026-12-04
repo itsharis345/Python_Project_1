@@ -8,10 +8,8 @@ def main():
     budget=2000
     saving(User_expense,expense_file_Path)
     summary(expense_file_Path, budget)
-
-    pass
 def getuser():
-        exp_name=input("Write down you Expense: ")
+        exp_name=input("Write down you Expense : ")
         amount=float(input(f"What is the amount of the {exp_name}: "))
         category=[
                 "Transport", 
