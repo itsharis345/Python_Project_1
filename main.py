@@ -3,6 +3,7 @@ import datetime
 import calendar
 
 def main():
+    # main function
     User_expense=getuser()
     expense_file_Path="expense_file.csv"
     budget=2000
