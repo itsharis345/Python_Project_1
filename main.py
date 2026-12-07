@@ -6,27 +6,27 @@ def main():
     # main function
     User_expense=getuser()
     expense_file_Path="expense_file.csv"
-    budget=2000
+    budget=10000
     saving(User_expense,expense_file_Path)
     summary(expense_file_Path, budget)
 def getuser():
-        exp_name=input("Write down you Expense : ")
-        amount=float(input(f"What is the amount of the {exp_name}: "))
-        category=[
-                "Transport", 
-                "Food", 
-                "Home Appliances", 
-                "Misc", 
-                "Fun"]
-        while True:
-                for i,category_name in enumerate(category):
-                    print(f"{i+1}. {category[i]}") 
-                choose=int(input("Choose You category: "))-1
-                if choose in range(len(category)):
-                    new_expense=Expense(name=exp_name, category=category[choose], amount=amount)
-                    return new_expense
-                else:
-                    print("Please Enter Number through 1-5")
+    exp_name=input("Write down you Expense : ")
+    amount=float(input(f"What is the amount of the {exp_name}: "))
+    category=[
+        "Transport", 
+        "Food", 
+        "Home Appliances", 
+        "Misc", 
+        "Fun"]
+    while True:
+        for i,category_name in enumerate(category):
+            print(f"{i+1}. {category[i]}") 
+            choose=int(input("Choose You category: "))-1
+            if choose in range(len(category)):
+                new_expense=Expense(name=exp_name, category=category[choose], amount=amount)
+                return new_expense
+            else:
+                print("Please Enter Number through 1-5")
 def saving(expense: Expense, expense_file_path):
     print("Saving the expense to the file")
     with open(expense_file_path, "a") as f:
@@ -44,6 +44,7 @@ def summary(expense_file_path, budget):
                 category=expense_catogery,
             )
             expenses.append(expense_lines)
+    # sperating the amounts by categories
     amount_by_category={}
     for expense in expenses:
         key=expense.category.strip()
